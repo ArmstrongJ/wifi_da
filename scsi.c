@@ -64,16 +64,9 @@ static tHandle scsi_handle = ILL_HANDLE;
 #define SuperToUser(stack) Super(stack)
 #endif
 
-#define SCSIDRV_BEGIN(stack) \
-	stack=NULL; \
-	if (Super((void *)1)==0) { \
-		stack=(void *)Super(NULL); \
-	}
+#define SCSIDRV_BEGIN(stack) stack=NULL; if (Super((void *)1)==0) { stack=(void *)Super(NULL); }
 
-#define SCSIDRV_END(stack) \
-	if (stack!=NULL) { \
-		SuperToUser(stack); \
-	}
+#define SCSIDRV_END(stack) if (stack!=NULL) { SuperToUser(stack); }
 
 /*--- SCSIDRV function calls ---*/
 
@@ -712,7 +705,7 @@ bool scsi_wifi_scan(int id)
 
 	if (scsidrv_in(&scan_cmd) < 0)
 	{
-		warn("wifi_scan failed");
+		return false;
 	}
 	return true;
 }
@@ -813,7 +806,8 @@ int scsi_wifi_scan_results(int id, struct wifi_network_entry *resp, int count)
 	{
 		warn("scsi_wifi_scan_results failed");
 		net_count = 0;
-	} else
+	} 
+	else
 	{
 		size = (scsi_data[0] << 8) | scsi_data[1];
 		net_count = (int)(size / sizeof(struct wifi_network_entry));
@@ -880,10 +874,7 @@ bool scsi_wifi_join(int id, struct wifi_join_request *wjr)
 	cmd.Flags = 0;
 
 	status = scsidrv_out(&cmd);
-	if (status < 0)
-	{
-		warn("scsi_wifi_join failed");
-	}
+
 	return status >= 0;
 }
 

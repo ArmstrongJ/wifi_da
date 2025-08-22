@@ -37,7 +37,8 @@
 #  ifdef __GNUC__
 #    ifndef __PORTAES_H__
 #      if __GNUC__ < 4
-#        include <aesbind.h>
+#        include <gem.h>
+//#        include <aesbind.h>
 #        ifndef _WORD
 #          define _WORD int
 #        endif

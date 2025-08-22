@@ -11,7 +11,7 @@
 #define OLD_PUREC
 #endif
 #ifndef OLD_PUREC
-#include <mint/arch/nf_ops.h>
+//#include <mint/arch/nf_ops.h>
 #endif
 
 #ifndef _WORD
@@ -61,6 +61,11 @@
 #ifndef __CDECL
 #define __CDECL cdecl
 #endif
+
+#define wind_set_int(wh, what, val) wind_set(wh, what, val, 0, 0, 0)
+#define wind_get_int(wh, what, val) wind_get(wh, what, val, 0, 0, 0)
+#define form_dial_grect(flag, gr1, gr2) form_dial(flag, (gr1)->g_x, (gr1)->g_y, (gr1)->g_w, (gr1)->g_h, (gr2)->g_x, (gr2)->g_y, (gr2)->g_w, (gr2)->g_h)
+#define objc_change_grect(tree, obj, d, gr, s, r) objc_change(tree, obj, d, (gr)->g_x, (gr)->g_y, (gr)->g_w, (gr)->g_h, s, r)
 
 #if defined(__PUREC__) && !defined(__PORTAES_H__)
 #define wind_get_grect(wh, what, gr) wind_get(wh, what, &(gr)->g_x, &(gr)->g_y, &(gr)->g_w, &(gr)->g_h)

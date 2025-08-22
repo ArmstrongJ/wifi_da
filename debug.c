@@ -30,7 +30,7 @@ void debug_printf(const char *format, ...)
 	
 #ifndef OLD_PUREC
 	va_start(args, format);
-	nf_debugvprintf(format, args);
+	//nf_debugvprintf(format, args);
 	va_end(args);
 #endif
 	if (debug_file == NULL)

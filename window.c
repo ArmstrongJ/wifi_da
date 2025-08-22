@@ -101,7 +101,8 @@ void create_window(void)
 		scsi_wifi_info(wifi_scsi_id, &wifi_cur_info);
 		da_state = STATE_SCANNING;
 		obj_set_ptext(tree, WIN_SCSI_ID, wifi_cur_info.ssid[0] == '\0' ? rs_str(NOT_LOGGED_IN) : wifi_cur_info.ssid);
-		scsi_wifi_scan(wifi_scsi_id);
+		if(!scsi_wifi_scan(wifi_scsi_id))
+			warn("wifi_scan failed");
 	}
 }
 
@@ -509,7 +510,8 @@ void window_mousedown(_WORD mox, _WORD moy)
 #endif
 	}
 
-	scsi_wifi_join(wifi_scsi_id, &wjr);
+	if(!scsi_wifi_join(wifi_scsi_id, &wjr))
+		warn("scsi_wifi_join failed");
 
 	/* force an update of the list */
 	scsi_wifi_info(wifi_scsi_id, &wifi_cur_info);

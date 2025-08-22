@@ -199,7 +199,8 @@ static void handle_timer(void)
 				da_state = STATE_SCANNING;
 				graf_mouse(BUSYBEE, NULL);
 				DEBUG_LOG(("%ld - handle_timer - idle, scanning\n", (long)Ticks));
-				scsi_wifi_scan(wifi_scsi_id);
+				if(!scsi_wifi_scan(wifi_scsi_id))
+					warn("wifi_scan failed");
 			} else
 			{
 				DEBUG_LOG(("%ld - handle_timer - idle, updating info\n", (long)Ticks));
